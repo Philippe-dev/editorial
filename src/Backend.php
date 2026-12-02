@@ -46,8 +46,12 @@ class Backend
 
                 echo
                 My::jsLoad('admin.js') . "\n" .
-                My::jsLoad('popup_posts.js') . "\n" .
                 My::cssLoad('admin.css') . "\n" ;
+            }
+
+            if (!App::task()->checkContext('MODULE') && App::backend()->isPopup()) {
+                echo
+                My::jsLoad('popup_posts.js') . "\n";
             }
 
             if (!App::task()->checkContext('MODULE')

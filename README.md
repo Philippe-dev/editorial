@@ -1,6 +1,6 @@
 # Éditorial
 
-![Release 10.6](https://img.shields.io/badge/Release-10.6-b7d7ee)
+![Release 10.7](https://img.shields.io/badge/Release-10.7-b7d7ee)
 ![CCA 3.0 license](https://img.shields.io/badge/License-CCA_3.0-a5cc52)
 ![Dotclear 2.40](https://img.shields.io/badge/Dotclear-2.40-137bbb)
 
