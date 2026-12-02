@@ -52,11 +52,14 @@ class Backend
             if (!App::task()->checkContext('MODULE') && App::backend()->isPopup()) {
                 echo
                 My::jsLoad('popup_posts.js') . "\n";
+            }
 
-                if (MediaItem::isPopup()) {
-                    echo
-                    My::jsLoad('popup_media.js') . "\n";
-                }
+            if (!App::task()->checkContext('MODULE')
+                && App::backend()->isPopup()    // Current opened page is a popup
+                && MediaItem::isPopup()         // Current popup is media item
+            ) {
+                echo
+                My::jsLoad('popup_media.js') . "\n";
             }
 
             return '';
