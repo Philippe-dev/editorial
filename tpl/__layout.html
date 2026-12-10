@@ -10,22 +10,22 @@
             </title>
         </tpl:Block> <!-- # head-title -->
         <tpl:Block name="head-meta">
-            <meta name="copyright" content="{{tpl:BlogCopyrightNotice encode_html=" 1"}}">
+            <meta name="copyright" content="{{tpl:BlogCopyrightNotice encode_html="1"}}">
             <tpl:Block name="meta-robots">
                 <meta name="ROBOTS" content="{{tpl:BlogMetaRobots}}">
             </tpl:Block> <!-- # meta-robots -->
             <tpl:Block name="meta-entry">
-                <meta name="description" lang="{{tpl:BlogLanguage}}" content="{{tpl:BlogDescription cut_string=" 180"
-                    remove_html="1" encode_html="1" }}<tpl:PaginationIf start=" 0"> - {{tpl:lang page}}
+                <meta name="description" lang="{{tpl:BlogLanguage}}" content="{{tpl:BlogDescription cut_string="180"
+                    remove_html="1" encode_html="1" }}<tpl:PaginationIf start="0"> - {{tpl:lang page}}
                 {{tpl:PaginationCurrent}}</tpl:PaginationIf>">
-                <meta name="author" content="{{tpl:BlogEditor encode_html=" 1"}}">
-                <meta name="date" content="{{tpl:BlogUpdateDate iso8601=" 1"}}">
+                <meta name="author" content="{{tpl:BlogEditor encode_html="1"}}">
+                <meta name="date" content="{{tpl:BlogUpdateDate iso8601="1"}}">
             </tpl:Block> <!-- # meta-entry -->
         </tpl:Block> <!-- # head-meta -->
         <tpl:Block name="head-linkrel">
             <link rel="contents" title="{{tpl:lang Archives}}" href="{{tpl:BlogArchiveURL}}">
             <tpl:Categories>
-                <link rel="section" href="{{tpl:CategoryURL}}" title="{{tpl:CategoryTitle encode_html=" 1"}}">
+                <link rel="section" href="{{tpl:CategoryURL}}" title="{{tpl:CategoryTitle encode_html="1"}}">
             </tpl:Categories>
             <tpl:Entries no_content="1">
                 <tpl:EntriesHeader>
@@ -40,7 +40,7 @@
                         </tpl:PaginationIf>
                     </tpl:Pagination>
                 </tpl:EntriesHeader>
-                <link rel="chapter" href="{{tpl:EntryURL}}" title="{{tpl:EntryTitle encode_html=" 1"}}">
+                <link rel="chapter" href="{{tpl:EntryURL}}" title="{{tpl:EntryTitle encode_html="1"}}">
             </tpl:Entries>
             <link rel="alternate" type="application/atom+xml" title="Atom 1.0" href="{{tpl:BlogFeedURL type="
                 atom"}}">
@@ -50,7 +50,7 @@
     </tpl:Block> <!-- # html-head -->
 </head>
 <tpl:Block name="body-tag">
-    <body class="is-preload dc-home <tpl:SysIf current_mode=" default">dc-home-first</tpl:SysIf>">
+    <body class="is-preload dc-home <tpl:SysIf current_mode="default">dc-home-first</tpl:SysIf>">
 </tpl:Block>
 <!-- Wrapper -->
 <tpl:Block name="html-body">
