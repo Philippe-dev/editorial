@@ -152,7 +152,7 @@ class Frontend
     {
         $default_image_url = My::fileURL('/images/image-placeholder-1920x1080.jpg');
 
-        $images = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_images');
+        $images = App::blog()->settings()->get('themes')->get(My::id() . '_images');
         $images = $images ? (unserialize($images) ?: []) : [];
 
         if (!is_array($images)) {
@@ -192,7 +192,7 @@ class Frontend
     {
         $default_image_url = My::fileURL('/images/image-placeholder-600x338.jpg');
 
-        $images = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_images');
+        $images = App::blog()->settings()->get('themes')->get(My::id() . '_images');
         $images = $images ? (unserialize($images) ?: []) : [];
 
         if (!is_array($images)) {
