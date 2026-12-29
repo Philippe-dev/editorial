@@ -150,19 +150,28 @@ class Frontend
 
     public static function bigImageHelper(): string
     {
-        $default_image_url = My::fileURL('/images/image-placeholder-1920x1080.jpg');
+        $default_image_url = App::blog()->getQmarkURL() . 'tf=/images/image-placeholder-1920x1080.jpg';
 
-        $images = App::blog()->settings()->get('themes')->get(My::id() . '_images');
-        $images = $images ? (unserialize($images) ?: []) : [];
+        $theme = App::blog()->settings()->get('system')->getStr('theme', false);
+        $style = App::blog()->settings()->get('themes')->get($theme . '_images');
+        $style = $style ? (unserialize($style) ?: []) : [];
 
-        if (!is_array($images)) {
-            $images = [];
-        }
-        if (!isset($images['default_image_url']) || empty($images['default_image_url'])) {
-            $images['default_image_url'] = $default_image_url;
+        if (!is_array($style)) {
+            $style = [];
         }
 
-        return $images['default_image_url'];
+        if (is_array($style) && isset($style['default_image_url']) && is_string($style['default_image_url']) && $style['default_image_url'] !== '') {
+            $scheme = is_string($scheme = parse_url($style['default_image_url'], PHP_URL_SCHEME)) ? $scheme : '';
+            if ($scheme !== '') {
+                $img_url = $style['default_image_url'];
+            } else {
+                $img_url = $default_image_url;
+            }
+        } else {
+            $img_url = $default_image_url;
+        }
+
+        return $img_url;
     }
 
     /**
@@ -190,19 +199,28 @@ class Frontend
 
     public static function smallImageHelper(): string
     {
-        $default_image_url = My::fileURL('/images/image-placeholder-600x338.jpg');
+        $default_image_url = App::blog()->getQmarkURL() . 'tf=/images/.image-placeholder-600x338_m.jpg';
 
-        $images = App::blog()->settings()->get('themes')->get(My::id() . '_images');
-        $images = $images ? (unserialize($images) ?: []) : [];
+        $theme = App::blog()->settings()->get('system')->getStr('theme', false);
+        $style = App::blog()->settings()->get('themes')->get($theme . '_images');
+        $style = $style ? (unserialize($style) ?: []) : [];
 
-        if (!is_array($images)) {
-            $images = [];
-        }
-        if (!isset($images['default_small_image_url']) || empty($images['default_small_image_url'])) {
-            $images['default_small_image_url'] = $default_image_url;
+        if (!is_array($style)) {
+            $style = [];
         }
 
-        return $images['default_small_image_url'];
+        if (is_array($style) && isset($style['default_small_image_url']) && is_string($style['default_small_image_url']) && $style['default_small_image_url'] !== '') {
+            $scheme = is_string($scheme = parse_url($style['default_small_image_url'], PHP_URL_SCHEME)) ? $scheme : '';
+            if ($scheme !== '') {
+                $img_url = $style['default_small_image_url'];
+            } else {
+                $img_url = $default_image_url;
+            }
+        } else {
+            $img_url = $default_image_url;
+        }
+
+        return $img_url;
     }
 
     /**
