@@ -91,7 +91,11 @@ class Config
 
         $decode = function (string $setting): array {
             $res = App::blog()->settings()->get('themes')->get(App::blog()->settings()->get('system')->get('theme') . '_' . $setting);
-            return is_array($res) ? unserialize((string) $res) : [];
+            if (is_string($res) && $res !== '') {
+                $res = unserialize($res, ['allowed_classes' => false]);
+            }
+
+            return is_array($res) ? $res : [];
         };
 
         // set default values
