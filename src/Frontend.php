@@ -323,13 +323,12 @@ class Frontend
     public static function decode(string $setting): array
     {
         $res = App::blog()->settings()->get('themes')->get(App::blog()->settings()->get('system')->get('theme') . '_' . $setting);
-        $res = $res ? (unserialize($res) ?: []) : [];
 
-        if (!is_array($res)) {
-            $res = [];
+        if (is_string($res) && $res !== '') {
+            $res = unserialize($res, ['allowed_classes' => false]);
         }
 
-        return $res;
+        return is_array($res) ? $res : [];
     }
 
     /**
