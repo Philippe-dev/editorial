@@ -152,18 +152,12 @@ class Frontend
     {
         $default_image_url = App::blog()->getQmarkURL() . 'tf=/images/image-placeholder-1920x1080.jpg';
 
-        $theme = App::blog()->settings()->get('system')->getStr('theme', false);
-        $style = App::blog()->settings()->get('themes')->get($theme . '_images');
-        $style = $style ? (unserialize($style) ?: []) : [];
+        $images = self::decode('images');
 
-        if (!is_array($style)) {
-            $style = [];
-        }
-
-        if (is_array($style) && isset($style['default_image_url']) && is_string($style['default_image_url']) && $style['default_image_url'] !== '') {
-            $scheme = is_string($scheme = parse_url($style['default_image_url'], PHP_URL_SCHEME)) ? $scheme : '';
+        if (is_array($images) && isset($images['default_image_url']) && is_string($images['default_image_url']) && $images['default_image_url'] !== '') {
+            $scheme = is_string($scheme = parse_url($images['default_image_url'], PHP_URL_SCHEME)) ? $scheme : '';
             if ($scheme !== '') {
-                $img_url = $style['default_image_url'];
+                $img_url = $images['default_image_url'];
             } else {
                 $img_url = $default_image_url;
             }
@@ -201,18 +195,12 @@ class Frontend
     {
         $default_image_url = App::blog()->getQmarkURL() . 'tf=/images/.image-placeholder-600x338_m.jpg';
 
-        $theme = App::blog()->settings()->get('system')->getStr('theme', false);
-        $style = App::blog()->settings()->get('themes')->get($theme . '_images');
-        $style = $style ? (unserialize($style) ?: []) : [];
+        $images = self::decode('images');
 
-        if (!is_array($style)) {
-            $style = [];
-        }
-
-        if (is_array($style) && isset($style['default_small_image_url']) && is_string($style['default_small_image_url']) && $style['default_small_image_url'] !== '') {
-            $scheme = is_string($scheme = parse_url($style['default_small_image_url'], PHP_URL_SCHEME)) ? $scheme : '';
+        if (is_array($images) && isset($images['default_small_image_url']) && is_string($images['default_small_image_url']) && $images['default_small_image_url'] !== '') {
+            $scheme = is_string($scheme = parse_url($images['default_small_image_url'], PHP_URL_SCHEME)) ? $scheme : '';
             if ($scheme !== '') {
-                $img_url = $style['default_small_image_url'];
+                $img_url = $images['default_small_image_url'];
             } else {
                 $img_url = $default_image_url;
             }
