@@ -15,9 +15,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Éditorial',
         'A theme for Dotclear',
         'Philippe aka amalgame and contributors',
-        '11.3',
+        '11.4',
         [
-            'date'              => '2026-12-30T10:00:00+0100',
+            'date'              => '2027-01-02T10:00:00+0100',
             'requires'          => [['core', '2.40']],
             'standalone_config' => true,
             'type'              => 'theme',
